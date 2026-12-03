@@ -4,13 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lily Point-Lines</title>
+
 <style>
   html,body{margin:0;height:100%;background:#000;overflow:hidden}
   canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+
+  .message {
+    position:fixed;
+    z-index:5;
+    right:5%;
+    top:50%;
+    transform:translateY(-50%);
+    width:35%;
+    color:#ffd5e5;
+    text-align:center;
+    font-family:Georgia,serif;
+  }
+
+  .message h1 {font-size:30px;}
+  .message p {font-size:16px;line-height:1.7;}
 </style>
+  
 </head>
 <body>
 <canvas id="gl"></canvas>
+  
+<div class="message">
+  <h1>For You Salsuuoo♡</h1>
+  <p>
+    You know i can't give you 
+    flowers in real and surprise
+    you, so i'm showing my love
+    as some virtual flowers
+    I love you 3000🤍<3
+  </p>
+  <p>With love, Yours safee always 🌷</p>
+</div>
+  
 <script>
 
 const TAU = Math.PI * 2;
@@ -275,6 +305,8 @@ void main(){
   hv += length(aVec) * 0.4 * vec3(sin(uT*2.1 + s*61.0), cos(uT*1.7 + s*47.0), sin(uT*1.3 + s*29.0));
   p += tip * hv;
   vec3 q = uR * p;
+  q.x = q.x * 0.65 - 0.45;
+  q.y *= 0.85;
   float w = 6.0 - q.z;
   gl_Position = vec4(q.x*uF/uAsp, (q.y + 0.22)*uF, (-q.z*0.15 - uBias)*w, w);
   gl_PointSize = uPs * 6.0 / w;
